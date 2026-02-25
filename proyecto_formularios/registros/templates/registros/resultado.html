@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<header class="hero-section" id="inicio"
+  style=" background-image: url('https://res.cloudinary.com/canonical/image/fetch/f_auto,q_auto,fl_sanitize,c_fill,w_1920/https%3A%2F%2Fubuntu.com%2Fwp-content%2Fuploads%2F196b%2FQuesting_Quokka_Wallpaper_Dark_1920x1080.png');">
+  <div class="hero-overlay"></div>
+  <div class="container hero-content">
+    <h1 class="display-1 fw-bold mb-4 animate-fade-in">
+      Registro exitoso
+    </h1>
+    <p class="fs-3 mb-4 animate-fade-in" style="animation-delay: 0.2s;">
+    </p>
+    <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center animate-fade-in"
+      style="animation-delay: 0.4s;">
+      <a href="{% url 'registro_basico' %}" class="btn btn-primary btn-lg px-5 py-3 fs-5">Volver</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <section class="d-flex justify-content-start flex-column ">
+    <h2> Datos Ingresados</h2>
+    <p><strong>Nombre:</strong> {{ data.Nombre }}</p>
+    <p><strong>Correo:</strong> {{ data.correo }}</p>
+    <p><strong>Mensaje</strong> {{ data.mensaje}}</p>
+
+  </section>
+
+</main>
+
+{% endblock %}

@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block content %}
+<header class="hero-section" id="inicio"
+  style=" background-image: url('https://res.cloudinary.com/canonical/image/fetch/f_auto,q_auto,fl_sanitize,c_fill,w_1920/https%3A%2F%2Fubuntu.com%2Fwp-content%2Fuploads%2F196b%2FQuesting_Quokka_Wallpaper_Dark_1920x1080.png');">
+  <div class="hero-overlay"></div>
+  <div class="container hero-content">
+    <h1 class="display-1 fw-bold mb-4 animate-fade-in">
+    </h1>
+    <p class="fs-3 mb-4 animate-fade-in" style="animation-delay: 0.2s;">
+    </p>
+    <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center animate-fade-in"
+      style="animation-delay: 0.4s;">
+      <button class="btn btn-primary btn-lg" data-bs-toggle="modal" data-bs-target="#registroModal" type="submit">
+        Registro
+      </button>
+
+      <button class="btn btn-primary btn-lg" data-bs-toggle="modal" data-bs-target="#contactoModal" type="submit">
+        Contacto
+      </button>
+    </div>
+
+  </div>
+</header>
+
+
+<div class="modal fade" id="registroModal">
+  <div class="modal-dialog">
+    <div class="modal-content p-3">
+
+      <h3>Registro</h3>
+
+      <form method="POST">
+        {% csrf_token %}
+        {{ form_registro.as_p }}
+
+        <button name="registro_submit" class="btn btn-success">
+          Enviar
+        </button>
+      </form>
+
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade" id="contactoModal">
+  <div class="modal-dialog">
+    <div class="modal-content p-3">
+
+      <h3>Contacto</h3>
+
+      <form method="POST">
+        {% csrf_token %}
+        {{ form_contacto.as_p }}
+
+        <button name="contacto_submit" class="btn btn-success">
+          Enviar
+        </button>
+      </form>
+
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="registroOkModal">
+  <div class="modal-dialog">
+    <div class="modal-content p-3">
+      <h3>Registro enviado</h3>
+
+      <p><strong>Nombre:</strong> {{ data.nombre }}</p>
+      <p><strong>Email:</strong> {{ data.email }}</p>
+      <p><strong>Edad:</strong> {{ data.edad }}</p>
+
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="contactoOkModal">
+  <div class="modal-dialog">
+    <div class="modal-content p-3">
+      <h3>Mensaje enviado</h3>
+
+      <p><strong>Nombre:</strong> {{ data.nombre }}</p>
+      <p><strong>Correo:</strong> {{ data.correo }}</p>
+      <p><strong>Mensaje:</strong> {{ data.mensaje }}</p>
+
+    </div>
+  </div>
+</div>
+
+<!-- saltan en rojos los colores; eso esta bien, asi es -->
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    {% if modal == "registro_ok" %}
+        new bootstrap.Modal(document.getElementById('registroOkModal')).show();
+    {% elif modal == "contacto_ok" %}
+        new bootstrap.Modal(document.getElementById('contactoOkModal')).show();
+    {% endif %}
+});
+</script>
+{% endblock %}
